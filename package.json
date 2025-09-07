@@ -1,0 +1,48 @@
+{
+  "name": "mediaid-platform",
+  "version": "1.0.0",
+  "description": "AI-Powered Telehealth & Medicine Access Platform for Bangladesh",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:services\" \"npm run dev:web\"",
+    "dev:services": "docker-compose -f infrastructure/docker/docker-compose.dev.yml up",
+    "dev:web": "cd apps/web && npm run dev",
+    "build": "npm run build:services && npm run build:web",
+    "build:services": "docker-compose -f infrastructure/docker/docker-compose.prod.yml build",
+    "build:web": "cd apps/web && npm run build",
+    "test": "npm run test:services && npm run test:web",
+    "test:services": "jest --projects services/*/jest.config.js",
+    "test:web": "cd apps/web && npm run test",
+    "lint": "eslint . --ext .js,.ts,.tsx",
+    "setup": "npm install && npm run setup:services && npm run setup:web",
+    "setup:services": "for dir in services/*; do (cd \"$dir\" && npm install); done",
+    "setup:web": "cd apps/web && npm install"
+  },
+  "workspaces": [
+    "services/*",
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.2.0",
+    "eslint": "^8.45.0",
+    "jest": "^29.6.0",
+    "typescript": "^5.1.6"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "telehealth",
+    "ai",
+    "healthcare",
+    "bangladesh",
+    "medicine",
+    "telemedicine"
+  ],
+  "author": "MediAid Team",
+  "license": "MIT"
+}

@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020"],
+    "module": "commonjs",
+    "declaration": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "moduleResolution": "node",
+    "baseUrl": "./",
+    "paths": {
+      "@shared/*": ["packages/shared/src/*"],
+      "@auth/*": ["services/auth-service/src/*"],
+      "@user/*": ["services/user-service/src/*"],
+      "@doctor/*": ["services/doctor-service/src/*"],
+      "@consult/*": ["services/consult-service/src/*"],
+      "@rx/*": ["services/rx-service/src/*"],
+      "@pharmacy/*": ["services/pharmacy-service/src/*"],
+      "@payment/*": ["services/payment-service/src/*"],
+      "@ai/*": ["services/ai-service/src/*"],
+      "@analytics/*": ["services/analytics-service/src/*"],
+      "@notification/*": ["services/notification-service/src/*"],
+      "@admin/*": ["services/admin-service/src/*"]
+    },
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    "apps/mobile"
+  ]
+}
